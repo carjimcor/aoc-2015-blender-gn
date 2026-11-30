@@ -82,6 +82,8 @@ blender YYYY/dayXX/<file>.blend --python nodefmt_cli.py -- --capture "Day 1" --o
 ## Git and pull requests
 
 - Never push to `main`. One branch per PR, branched from an up-to-date `main`. Unrelated changes go in separate PRs.
+- Rulesets on GitHub enforce this: `main` only takes pull requests, merged by squash (title from the PR, body from the commit messages), and the branch is deleted on merge.
+- Branch names start with a type: `day/YYYY-XX` for a day (`day/2026-01`, `day/2015-18-glare`), `docs/`, `chore/` or `fix/` for the rest (`docs/readme-years`). `claude/` is allowed for app worktree branches. GitHub refuses any other name.
 - One commit per PR. To change it, `git commit --amend` and `git push --force-with-lease`.
 - End commit messages with the `Co-Authored-By` line and PR descriptions with the "Generated with Claude Code" line given by the session.
 - PR description: short, with the list of files. Reply with the PR URL.
