@@ -3,7 +3,7 @@
 Usage: python make_thumbnail.py <day> <out.webp> [video.mp4 | image.png] [webp_quality=85]
 With an image (a day without animation, such as a node capture) it makes a still thumbnail:
 the editor background becomes the usual dark blue and the image is centered.
-Without either it makes a static placeholder for a day that is not finished yet.
+Without either it makes a static placeholder for a day that is not finished yet ("not solved yet").
 Needs: pip install av pillow
 """
 import os
@@ -30,8 +30,10 @@ def with_label(frame, background, color):
 
 
 if src is None:  # placeholder: same size as a real thumbnail, so every row has the same height
-    background = (28, 29, 38)
-    with_label(Image.new("RGB", (WIDTH, HEIGHT), background), background, (110, 112, 125)).save(dst, quality=90)
+    background, grey = (28, 29, 38), (110, 112, 125)
+    box = Image.new("RGB", (WIDTH, HEIGHT), background)
+    ImageDraw.Draw(box).text((WIDTH / 2, HEIGHT / 2), "not solved yet", font=ImageFont.truetype(FONT, 17), fill=grey, anchor="mm")
+    with_label(box, background, grey).save(dst, quality=90)
     sys.exit()
 
 if src.lower().endswith((".png", ".jpg")):
