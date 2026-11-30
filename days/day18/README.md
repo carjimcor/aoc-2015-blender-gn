@@ -9,14 +9,19 @@ https://adventofcode.com/2015/day/18
 In Run Simulation I got stuck for a while with the neighbour indices, and could not make it work until I saw that the left and right columns gave values that made no sense: their neighbours wrapped around to the other side of the grid. I changed those two with a Switch; the top and bottom rows had no problem. For the shading I used a box mask trick from a [short video](https://youtu.be/JYjYj8SMKKk) by [CMZW](https://www.youtube.com/@cmzwart) on YouTube, and other tricks from the same channel, such as Fraction then Subtract 0.5.
 
 <p align="center">
-  <img src="media/animation.webp" alt="Day 18 animation: a 100 by 100 grid of yellow lights changing like the Game of Life" width="480">
+  <img src="media/animation-part-1.webp" alt="Day 18 animation, part 1: a 100 by 100 grid of yellow lights changing like the Game of Life" width="480"><br>
+  <em>Part 1</em>
+</p>
+
+<p align="center">
+  <img src="media/animation-part-2.webp" alt="Day 18 animation, part 2: the same grid with the four corners always on" width="480"><br>
+  <em>Part 2</em>
 </p>
 
 ## Notes
 
 - Paste the input into the "Puzzle Input" node, choose P1 or P2 in the Run Simulation node and press Bake in the Bake node.
 - The animation has one step per frame, from frame 1 to 100 at 10 fps. On frame 100, the Viewer in the "Check on Frame 100" frame shows the answer as the face count of the lights that are on.
-- The animation shows part 1. Part 2 looks almost the same, with the four corners always on.
 - Init Lights does not turn the corners on: part 2 assumes they are already on in the input. If they are not, set them on in the input first.
 
 ## Solution
@@ -57,8 +62,12 @@ The box mask draws each light as a square with a dark border: the object coordin
 
 ### Compositor Nodes
 
+The compositor puts the render over the Background colour with Alpha Over, then adds a Simple Star glare to the lights.
+
 ![Compositor nodes](media/compositor.png)
 
 ### Background
+
+Background holds the colour behind the grid.
 
 ![Background group](media/compositor-background.png)
