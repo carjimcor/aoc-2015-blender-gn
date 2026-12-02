@@ -2,14 +2,17 @@
 
 Usage: python make_thumbnail.py <day> <out.webp> [video.mp4 | image.png] [webp_quality=85]
 With an image (a day without animation, such as a node capture) it makes a still thumbnail:
-the editor background becomes the usual dark blue and the image is centered.
+the editor background becomes the shared background (style.py) and the image is centered.
 Without either it makes a static placeholder for a day that is not finished yet ("not solved yet").
-Needs: pip install av pillow
+The render's background becomes the shared one too, and the corners are rounded.
+Needs: pip install av pillow numpy
 """
 import os
 import sys
 
 from PIL import Image, ImageDraw, ImageFont
+
+import style
 
 day, dst = int(sys.argv[1]), sys.argv[2]
 src = sys.argv[3] if len(sys.argv) > 3 else None
@@ -30,14 +33,14 @@ def with_label(frame, background, color):
 
 
 if src is None:  # placeholder: same size as a real thumbnail, so every row has the same height
-    background, grey = (28, 29, 38), (110, 112, 125)
+    background, grey = style.BACKGROUND, (110, 112, 125)
     box = Image.new("RGB", (WIDTH, HEIGHT), background)
     ImageDraw.Draw(box).text((WIDTH / 2, HEIGHT / 2), "not solved yet", font=ImageFont.truetype(FONT, 17), fill=grey, anchor="mm")
-    with_label(box, background, grey).save(dst, quality=90)
+    style.round_corners(with_label(box, background, grey)).save(dst, quality=90)
     sys.exit()
 
 if src.lower().endswith((".png", ".jpg")):
-    background = (35, 37, 57)  # same dark blue as the day 1 render
+    background = style.BACKGROUND
     image = Image.open(src).convert("RGB")
     editor = image.getpixel((2, 2))
     pixels = image.load()
@@ -50,7 +53,7 @@ if src.lower().endswith((".png", ".jpg")):
     image = image.resize((round(image.width * scale), round(image.height * scale)), Image.LANCZOS)
     box = Image.new("RGB", (WIDTH, HEIGHT), background)
     box.paste(image, ((WIDTH - image.width) // 2, (HEIGHT - image.height) // 2))
-    with_label(box, background, (220, 222, 230)).save(dst, quality=90)
+    style.round_corners(with_label(box, background, (220, 222, 230))).save(dst, quality=90)
     sys.exit()
 
 import av  # noqa: E402  (only needed for real thumbnails)
@@ -70,13 +73,16 @@ frames = {
     for i, f in enumerate(container.decode(video=0))
     if i in wanted_set
 }
-background = frames[wanted[0]].getpixel((2, 2))  # the box and band take the render's own background
+old_background = frames[wanted[0]].getpixel((2, 2))  # the render's own background
+frames = {i: style.recolour(f, old_background) for i, f in frames.items()}
+background = style.BACKGROUND
 boxed = []
 for i in wanted:
     box = Image.new("RGB", (WIDTH, HEIGHT), background)
     box.paste(frames[i], ((WIDTH - size[0]) // 2, (HEIGHT - size[1]) // 2))
     boxed.append(box)
-frames = [with_label(f, background, (220, 222, 230)) for f in boxed]
+mask = style.corner_mask((WIDTH, HEIGHT + BAND))
+frames = [style.round_corners(with_label(f, background, (220, 222, 230)), mask) for f in boxed]
 delays = [10 * (round((k + 1) * 100 / FPS) - round(k * 100 / FPS)) for k in range(len(frames))]
 frames[0].save(dst, save_all=True, append_images=frames[1:], duration=delays, loop=0, quality=quality, method=6)
 print(f"{dst}: {len(frames)} frames")
