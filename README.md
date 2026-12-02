@@ -6,6 +6,14 @@ Solutions to [Advent of Code](https://adventofcode.com) puzzles built with Blend
 
 Each year has its own page with an animated thumbnail for every day. Open one to explore the solutions.
 
+### [2026](2026/README.md)
+
+Made with Blender 5.3.
+
+<p align="center">
+  <a href="2026/README.md"><img src="2026/day01/media/thumbnail.webp" alt="Day 01" width="19%"></a>
+</p>
+
 ### [2015](2015/README.md)
 
 Made with Blender 5.2.
