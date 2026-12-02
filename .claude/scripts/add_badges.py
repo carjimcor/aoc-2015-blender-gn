@@ -5,12 +5,15 @@ The badges scale with the image width (52 px on a 240 px thumbnail, at most 120 
 Badges: noviz (top left, a crossed-out eye: no visualization in Blender),
         ai (top right, "AI": the day has a node group or image made with AI).
 Run it once on a freshly made thumbnail (make_thumbnail.py), not on one that already has badges.
-Needs: pip install pillow
+Transparent corners (style.py) are kept.
+Needs: pip install pillow numpy
 """
 import os
 import sys
 
 from PIL import Image, ImageDraw, ImageFont, ImageSequence
+
+import style
 
 src, dst, badges = sys.argv[1], sys.argv[2], sys.argv[3:]
 FONT = os.path.join(os.path.dirname(__file__), "..", "..", "fonts", "IBMPlexMono-Regular.ttf")
@@ -19,7 +22,7 @@ source = Image.open(src)
 SIZE = min(round(source.width * 52 / 240), 120)  # diameter: 52 px on a thumbnail, at most 120
 MARGIN = round(SIZE * 8 / 52)
 U = SS * SIZE / 52  # one thumbnail pixel of line width, supersampled
-FILL, LIGHT = (20, 22, 34, 230), (230, 232, 240, 255)
+FILL, LIGHT = (*style.BACKGROUND, 230), (230, 232, 240, 255)
 RING = {"noviz": (240, 160, 70, 255), "ai": (170, 140, 255, 255)}
 
 
@@ -58,7 +61,7 @@ for frame in ImageSequence.Iterator(source):
     for img, side in stamps:
         x = MARGIN if side == "left" else f.width - MARGIN - SIZE
         f.alpha_composite(img, (x, MARGIN))
-    frames.append(f.convert("RGB"))
+    frames.append(f)
     durations.append(frame.info.get("duration", 50))
 if len(frames) == 1:
     frames[0].save(dst, quality=90)

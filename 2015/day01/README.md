@@ -9,7 +9,7 @@ https://adventofcode.com/2015/day/1
 I was not sure how to represent this problem visually, so I made a panel like an elevator display. Each part fills in once its value is known.
 
 <p align="center">
-  <img src="media/animation.gif" alt="Day 1 animation" width="480">
+  <img src="media/animation.webp" alt="Day 1 animation" width="480">
 </p>
 
 Fonts: IBM Plex Mono, SIL Open Font License 1.1 ([license](../../fonts/IBMPlexMono-LICENSE.txt)).

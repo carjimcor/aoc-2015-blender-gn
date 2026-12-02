@@ -1,13 +1,15 @@
 """Convert a video to a small looping animation for a day README.
 
 Usage: python mp4_to_gif.py input.mp4 output.gif|output.webp [width=480] [fps=20] [webp_quality=90] [slow]
-Needs: pip install av pillow
+Needs: pip install av pillow numpy
 
 slow plays part of the clip at another speed: "30-570x0.5" plays source frames 30 to 570 at
 half speed (the rest at normal speed), so the animation gets longer.
 
-GIF has 256 colours, fine for flat graphics. For renders with many colours or shading,
-write .webp instead: full colour, usually smaller, and GitHub shows it like a GIF.
+The render's background (its top-left pixel) becomes the shared background of style.py.
+Write .webp: full colour, usually smaller than a GIF, GitHub shows it like a GIF, and its
+corners are rounded with transparency. A GIF gets the background but keeps square corners
+(it has no partial transparency).
 
 Any source and target frame rate works (for example 60 or 24 fps in, 20 or 24 fps out).
 GIF delays are whole centiseconds, so they are spread to keep the total duration exact.
@@ -16,6 +18,8 @@ import sys
 
 import av
 from PIL import Image
+
+import style
 
 src, dst = sys.argv[1], sys.argv[2]
 width = int(sys.argv[3]) if len(sys.argv) > 3 else 480
@@ -61,11 +65,15 @@ frames = {
     if i in wanted_set
 }
 frames = [frames[i] for i in wanted]
+old_background = frames[0].getpixel((2, 2))
+frames = [style.recolour(f, old_background) for f in frames]
 
 # Delay of frame k = difference of rounded cumulative times, in milliseconds.
 delays = [10 * (round((k + 1) * 100 / fps) - round(k * 100 / fps)) for k in range(len(frames))]
 
 if dst.lower().endswith(".webp"):
+    mask = style.corner_mask(frames[0].size)
+    frames = [style.round_corners(f, mask) for f in frames]
     frames[0].save(dst, save_all=True, append_images=frames[1:], duration=delays, loop=0, quality=quality, method=6)
     print(f"{dst}: {len(frames)} frames, {width}x{height}, {sum(delays) / 1000:.2f} s")
     sys.exit()
