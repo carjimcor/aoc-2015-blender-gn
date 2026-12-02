@@ -6,7 +6,7 @@ The node trees of `aoc-2026-01-viz.blend`. The IDs are counted a batch at a time
 
 ## Day 01
 
-The main tree reads the input or a random list, counts the IDs over time, sorts them by count, and draws the two columns and the answers.
+The main tree reads the input, counts the IDs over time, sorts them by count, and draws the two columns and the answers.
 
 ![Main tree](media/visualization/main-tree.png)
 
@@ -44,7 +44,7 @@ Hides the answers until there are at least three IDs.
 
 ## Random Input
 
-Random Input writes a list of random IDs from 100 to 999, one per line.
+Random Input writes a list of random IDs from 100 to 999, one per line. It stays in the file but is no longer connected to the main tree.
 
 ![Random Input group](media/visualization/random-input.png)
 
