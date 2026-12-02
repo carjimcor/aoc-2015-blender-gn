@@ -18,7 +18,7 @@ Fonts: IBM Plex Mono, SIL Open Font License 1.1 ([license](../../fonts/IBMPlexMo
 
 - The "Puzzle Input" node of both files holds a made-up input, not mine. It was generated with a script written with AI, with three clear most common and three clear least common IDs, and the animation uses it. Paste your own input over it.
 - In `aoc-2026-01.blend` the answers are in the Viewer.
-- In `aoc-2026-01-viz.blend`, the "Input" menu of the modifier chooses between the "Puzzle Input" node (Custom) and a random list (Random), with its "Count" and "Seed". The counting runs in a simulation zone: play the animation from frame 1.
+- In `aoc-2026-01-viz.blend` the counting runs in a simulation zone: play the animation from frame 1.
 
 ## Solution
 
