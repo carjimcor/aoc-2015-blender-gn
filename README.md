@@ -12,6 +12,7 @@ Made with Blender 5.3.
 
 <p align="center">
   <a href="2026/README.md"><img src="2026/day01/media/thumbnail.webp" alt="Day 01" width="19%"></a>
+  <a href="2026/README.md"><img src="2026/day03/media/thumbnail.webp" alt="Day 03" width="19%"></a>
 </p>
 
 ### [2015](2015/README.md)
